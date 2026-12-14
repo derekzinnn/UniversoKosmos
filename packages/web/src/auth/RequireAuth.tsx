@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { FullPageLoader } from '@/components/states/FullPageLoader';
 import type { AuthenticatedUser } from '@/lib/api-client';
@@ -24,6 +25,11 @@ export function RequireAuth({ allow }: RequireAuthProps) {
   }
 
   if (status === 'unauthenticated' || !user) {
+    // The bare domain is the public face: a visitor without a session gets
+    // the product page there, not the login form.
+    if (location.pathname === '/' && import.meta.env.PROD) {
+      return <LeaveForProductPage />;
+    }
     // Remember where they were headed so login can send them back there.
     return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
@@ -33,6 +39,16 @@ export function RequireAuth({ allow }: RequireAuthProps) {
   }
 
   return <Outlet />;
+}
+
+/**
+ * The product page lives at /lp/, outside this app (Caddy serves it), so it
+ * takes a full page load rather than a router navigation. Only in production:
+ * the dev server has no /lp/.
+ */
+function LeaveForProductPage() {
+  useEffect(() => window.location.replace('/lp/'), []);
+  return <FullPageLoader />;
 }
 
 /** Keeps a signed-in user away from the login and invite screens. */
