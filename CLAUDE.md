@@ -89,6 +89,7 @@ rate limit em memória não sobrevive a 2+ instâncias (Redis adiado); advisory 
 
 Formato: `AAAA-MM-DD — decisão — motivo` (mais recente no topo). Histórico completo em `docs/contexto-completo.md`.
 
+- 2026-12-14 — A raiz é a LP para quem não tem sessão (pedido do Derek): `RequireAuth` manda `/` sem sessão para `/lp/` (página cheia, só no build de produção; a LP é servida pelo Caddy, pasta `kosmos/lp-universo-kosmos` do dev-workspace). Com sessão, `/` segue sendo a sala de aula; o resto sem sessão segue para `/login`. Sair estando em `/` também cai na LP.
 - 2026-10-31 — CLAUDE.md enxugado; original (721 linhas) movido com `git mv` para `docs/contexto-completo.md` — reduzir contexto por sessão.
 - Fase 0 — Rate limit por e-mail frouxo (40/h, `skipSuccessfulRequests`); limites duros por IP e IP+e-mail — evitar que limite vire arma de bloqueio.
 - Fase 0 — Tripwire lança em vez de corrigir query não escopada — correção silenciosa esconde o bug.
